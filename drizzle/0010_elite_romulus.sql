@@ -1,0 +1,20 @@
+CREATE TABLE `data_subject_requests` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`requestType` enum('access','deletion') NOT NULL,
+	`requestorName` varchar(255) NOT NULL,
+	`requestorEmail` varchar(320) NOT NULL,
+	`requestorPhone` varchar(30),
+	`jurisdiction` enum('gdpr','ccpa','other') NOT NULL,
+	`reason` text,
+	`verificationToken` varchar(64) NOT NULL,
+	`verificationTokenExpiresAt` bigint NOT NULL,
+	`isVerified` boolean NOT NULL DEFAULT false,
+	`verifiedAt` timestamp,
+	`status` enum('pending','verified','processing','completed','rejected') NOT NULL DEFAULT 'pending',
+	`processingNotes` text,
+	`completedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `data_subject_requests_id` PRIMARY KEY(`id`),
+	CONSTRAINT `data_subject_requests_verificationToken_unique` UNIQUE(`verificationToken`)
+);

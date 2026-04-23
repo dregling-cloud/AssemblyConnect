@@ -1,0 +1,8 @@
+Progress Notes - Email Lists & Admin Management
+- Server running clean, no TS errors, LeadCron active
+- requesterTitle migration applied and working
+- db.ts already has getPerformerEmailList() and getSchoolEmailList() helpers
+- Need to: add admin API routes for email export + user management
+- Need to: build admin UI tabs for email lists + user management
+- Performer profiles schema: id, userId, businessName, contactName, contactEmail, contactPhone, bio, website, photoUrl, status
+- Users schema: id, openId, name, email, loginMethod, role (user/admin)

@@ -1,0 +1,2 @@
+ALTER TABLE `performer_profiles` ADD `stripeConnectAccountId` varchar(255);--> statement-breakpoint
+ALTER TABLE `performer_profiles` ADD `stripeConnectStatus` enum('not_started','pending','active','restricted') DEFAULT 'not_started' NOT NULL;

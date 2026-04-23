@@ -1,0 +1,13 @@
+UI Verification after seeding sample data:
+
+1. Search page: All 5 shows appear in a 3-column grid with cards showing title, performer name, description preview, grade level, states count, and duration
+2. Show detail page (The Science of WOW!): 
+   - Shows STEM and K-5 Elementary badges
+   - Full description with formatting
+   - YouTube video embed working
+   - Show Details sidebar with duration, travel radius, available states, website link
+   - "Request Info - Free" CTA button
+   - "Back to Search" navigation
+3. Footer shows "Canoodle Marketing Co" correctly
+4. Navbar shows no user name, just Sign Out button
+5. All 5 shows seeded: Science of WOW (STEM), Stand Up Speak Out (Anti-Bullying), Character Counts (Character Ed), Magic of Reading (Comedy/Magic), History Comes Alive (History)

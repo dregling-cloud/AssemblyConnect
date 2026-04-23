@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1774925967648,
+      "tag": "0000_brave_risque",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1774984952798,
+      "tag": "0001_mean_captain_cross",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1774988174815,
+      "tag": "0002_polite_marvel_boy",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1774994666650,
+      "tag": "0003_cheerful_ironclad",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1774997873875,
+      "tag": "0004_keen_iron_patriot",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1775579382952,
+      "tag": "0005_minor_leper_queen",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1775997170334,
+      "tag": "0006_magenta_hardball",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1776077832203,
+      "tag": "0007_useful_changeling",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1776092607269,
+      "tag": "0008_fresh_sharon_ventura",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1776476947062,
+      "tag": "0009_black_sinister_six",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1776485239485,
+      "tag": "0010_elite_romulus",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1776487834873,
+      "tag": "0011_real_morbius",
+      "breakpoints": true
+    }
+  ]
+}

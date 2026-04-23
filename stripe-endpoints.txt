@@ -1,0 +1,46 @@
+
+  // ─── Stripe Connect ──────────────────────────────────────────────────
+  stripe: router({
+    createConnectAccount: protectedProcedure.mutation(async ({ ctx }) => {
+      const profile = await db.getPerformerProfileByUserId(ctx.user.id);
+      if (!profile) throw new TRPCError({ code: "FORBIDDEN", message: "Create a performer profile first" });
+      if (profile.stripeConnectAccountId) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Stripe Connect account already exists" });
+      }
+
+      const { Stripe } = await import("stripe");
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+
+      try {
+        const account = await stripe.accounts.create({
+          type: "express",
+          email: profile.contactEmail,
+          business_profile: {
+            name: profile.businessName,
+            url: profile.website || undefined,
+          },
+        });
+
+        await db.updateStripeConnectAccount(profile.id, account.id, "pending");
+
+        const origin = ctx.req.headers.origin || "http://localhost:3000";
+        const onboardingLink = await stripe.accountLinks.create({
+          account: account.id,
+          type: "account_onboarding",
+          refresh_url: `${origin}/dashboard?tab=payments&status=refresh`,
+          return_url: `${origin}/dashboard?tab=payments&status=success`,
+        });
+
+        return { url: onboardingLink.url };
+      } catch (error) {
+        console.error("[Stripe] Failed to create account:", error);
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Failed to create Stripe Connect account" });
+      }
+    }),
+
+    getStatus: protectedProcedure.query(async ({ ctx }) => {
+      const profile = await db.getPerformerProfileByUserId(ctx.user.id);
+      if (!profile) throw new TRPCError({ code: "FORBIDDEN" });
+      return db.getStripeConnectStatus(profile.id);
+    }),
+  }),
